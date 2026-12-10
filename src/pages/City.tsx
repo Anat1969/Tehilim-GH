@@ -43,6 +43,12 @@ export default function City() {
             {PATHS.map((p) => <button key={p.id} className="press chip" aria-pressed={on('path', p.id)} onClick={() => tog('path', p.id)} title={p.by}>{p.name} <span className="num">{p.chapters.length}</span></button>)}
           </div>
           <Skyline lit={lit} hl={hl} today={[t.from, t.to]} sel={sel} onPick={setSel} />
+          <a className="press pick only-m" href={'#/p/' + sel}>
+            <span className="n">{heb(sel)}</span>
+            <span className="s">{s?.segula || 'בלי סגולה במקור שנבדק'}</span>
+            <span className="go">כניסה לפרק</span>
+          </a>
+          <p className="src only-m">גוררים אצבע לאורך הבתים כדי לעבור בין הפרקים.</p>
           <div className="legend">
             <span><i style={{ background: '#D9D7CE' }} />פרק שעוד לא נכנסת אליו</span>
             <span><i style={{ background: 'var(--ink)' }} />יש בו פסוק שלך</span>
