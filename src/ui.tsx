@@ -52,14 +52,15 @@ const CAP = 80;
 export function Skyline({ lit, hl, today, sel, onPick, rise, height }: SkyProps) {
   return (
     <div>
-      <div className={`sky ${rise ? 'rise' : ''}`} style={height ? ({ ['--sky-h' as string]: height }) : undefined} role="group" aria-label="150 פרקי תהילים, גובה כל בית לפי מספר הפסוקים">
+      <div className={`sky ${rise ? 'rise' : ''}`} style={height ? ({ ['--sky-h' as string]: height }) : undefined} role="group" aria-label="150 פרקי תהילים, גובה כל בית לפי מספר הפסוקים"
+        onPointerMove={onPick ? (e) => { if (e.pointerType === 'mouse') return; const el = document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null; const n = Number(el?.dataset?.n); if (n && n !== sel) onPick(n); } : undefined}>
         {BOOKS.map((bk) => (
           <div className="book" key={bk.id} data-name={`${bk.name} · ${heb(bk.from)} עד ${heb(bk.to)}`} style={{ flex: bk.to - bk.from + 1 }}>
             {Array.from({ length: bk.to - bk.from + 1 }, (_, i) => {
               const n = bk.from + i, len = LENGTHS[n - 1];
               const cls = ['b', lit?.has(n) && 'lit', hl?.has(n) && 'hl', hl && !hl.has(n) && 'dim', today && n >= today[0] && n <= today[1] && 'today', sel === n && 'sel', len > CAP && 'tall'].filter(Boolean).join(' ');
               return (
-                <button key={n} className={cls} title={`פרק ${heb(n)} · ${len} פסוקים`} aria-label={`פרק ${n}, ${len} פסוקים`}
+                <button key={n} data-n={n} className={cls} title={`פרק ${heb(n)} · ${len} פסוקים`} aria-label={`פרק ${n}, ${len} פסוקים`}
                   style={{ height: `${Math.max(4, (Math.min(len, CAP) / CAP) * 100)}%`, animationDelay: rise ? `${n * 6}ms` : undefined }}
                   onClick={() => (onPick ? onPick(n) : go('p/' + n))} />
               );

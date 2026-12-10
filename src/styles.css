@@ -140,3 +140,28 @@ textarea { resize: vertical; min-height: 64px; }
 .card.press { display: grid; align-items: start; }
 .meter { display: block; height: 8px; background: var(--rule); }
 .meter > span { display: block; height: 100%; background: var(--ink); }
+
+/* phone: two-row top bar with every page visible, touch scrubbing on the skyline, readable small text */
+.only-m { display: none; }
+.sky { touch-action: pan-y; }
+@media (max-width: 900px) {
+  :root { --topbar-h: 92px; }
+  .bar { height: auto; flex-wrap: wrap; gap: 0 12px; padding-top: 6px; }
+  .brand { order: 1; margin-inline-end: auto; } .brand span { display: inline; }
+  ai-menu { order: 2; }
+  .nav { order: 3; flex: 0 0 100%; justify-content: space-between; gap: 0; overflow: visible; }
+  .nav a { padding: 10px 2px; font-size: 15px; }
+  .only-m { display: block; }
+  .pick.only-m { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; margin-top: 14px; background: var(--soft); }
+  .pick .n { font-family: var(--head); font-size: 26px; font-weight: 300; }
+  .pick .s { font-weight: 600; line-height: 1.25; }
+  .pick .go { background: var(--ink); color: #fff; font-weight: 600; padding: 9px 12px; font-size: 15px; white-space: nowrap; }
+  .sky .book { height: 84px; }
+  app-cover .sky .book { height: 44px; }
+  .chip { padding: 9px 12px; min-height: 40px; }
+  .btn { min-height: 44px; }
+  .lbl, .crumbs, .psalm .v .vn { font-size: 12px; } .foot, .lvl { font-size: 11px; } .src { font-size: 14px; }
+  .sky .book::after { font-size: 11px; top: -17px; }
+  .psalm .v { padding-block: 7px; }
+  .legend { gap: 6px 14px; }
+}
